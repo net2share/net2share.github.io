@@ -1,0 +1,87 @@
+/* Colours of the logo: #111114, #FFFFFF and #FF4A1C. On white, text needs a darker orange. */
+:root {
+	--sl-color-accent-low: #3a1509;
+	--sl-color-accent: #ff4a1c;
+	--sl-color-accent-high: #ff9a80;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ececef;
+	--sl-color-gray-2: #c6c6cc;
+	--sl-color-gray-3: #92929b;
+	--sl-color-gray-4: #55555e;
+	--sl-color-gray-5: #323238;
+	--sl-color-gray-6: #1d1d21;
+	--sl-color-black: #111114;
+	--sl-content-width: 46rem;
+	--sl-text-h1: 2rem;
+	--sl-text-h2: 1.5rem;
+	--sl-text-h3: 1.2rem;
+	--sl-text-h4: 1.05rem;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #ffe4dc;
+	--sl-color-accent: #c2310b;
+	--sl-color-accent-high: #6b1d08;
+	--sl-color-white: #111114;
+	--sl-color-gray-1: #232328;
+	--sl-color-gray-2: #35353b;
+	--sl-color-gray-3: #5c5c66;
+	--sl-color-gray-4: #92929b;
+	--sl-color-gray-5: #c6c6cc;
+	--sl-color-gray-6: #ececef;
+	--sl-color-gray-7: #f7f7f8;
+	--sl-color-black: #ffffff;
+}
+
+.site-title img { height: 2.75rem; width: auto; margin-inline-start: -0.5rem; }
+
+/* The version of the docs, beside the name of the project. */
+.sidebar-content .sl-badge { background: none; border: 0; padding: 0; margin-inline-start: 0.35rem; color: var(--sl-color-gray-3); font: 400 var(--sl-text-xs) var(--__sl-font); }
+.social-icons a { color: var(--sl-color-gray-2); }
+.social-icons a:hover { color: var(--sl-color-white); }
+
+/* The current page: a line at the side instead of a coloured block. */
+.sidebar-content [aria-current='page'],
+.sidebar-content [aria-current='page']:is(:hover, :focus) {
+	background: none;
+	color: var(--sl-color-white);
+	font-weight: 600;
+	border-radius: 0;
+	box-shadow: inset 2px 0 var(--sl-color-accent);
+}
+[dir='rtl'] .sidebar-content [aria-current='page'],
+[dir='rtl'] .sidebar-content [aria-current='page']:is(:hover, :focus) { box-shadow: inset -2px 0 var(--sl-color-accent); }
+
+.sl-markdown-content :is(h2, h3, h4) { font-weight: 600; }
+.sl-markdown-content table { font-size: var(--sl-text-sm); }
+/* Boxes for tips and warnings: plain, with a line at the side. Only warnings have a colour of their own. */
+.starlight-aside { background: var(--sl-color-bg-sidebar); color: var(--sl-color-text); border-inline-start: 3px solid var(--sl-color-gray-3); padding: 0.9rem 1.1rem; }
+.starlight-aside--tip, .starlight-aside--note { border-inline-start-color: var(--sl-color-accent); }
+.starlight-aside--caution { border-inline-start-color: var(--sl-color-orange); }
+.starlight-aside--danger { border-inline-start-color: var(--sl-color-red); }
+.starlight-aside__title { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+.starlight-aside__icon { display: none; }
+.starlight-aside a { color: var(--sl-color-text-accent); }
+.starlight-aside code { background: var(--sl-color-bg-inline-code); }
+
+/* The name of a project stays in one line. */
+.sl-markdown-content td:first-child > a:only-child { white-space: nowrap; }
+/* A flag such as -dnstt-compat must not break at its hyphens. Messages and long code do break. */
+.sl-markdown-content code.short { white-space: nowrap; }
+.sl-markdown-content td code.long { overflow-wrap: anywhere; }
+.sl-markdown-content .drawing { margin-block: 1.5rem; overflow-x: auto; }
+.sl-markdown-content .drawing img { width: 100%; }
+/* On a phone, a drawing keeps a size that can be read, and scrolls to the side. */
+@media (max-width: 40rem) { .sl-markdown-content .drawing img { width: 44rem; max-width: none; } }
+
+/* Trees and drawings made of characters: no gaps between the lines. */
+.characters .expressive-code { --ec-codeLineHt: 1.2; }
+.characters .expressive-code .ec-line { line-height: 1.2; }
+
+/* Persian: system fonts that have the letters, so nothing has to be downloaded. */
+:root:lang(fa) { --sl-font: 'Vazirmatn', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Geeza Pro', system-ui; line-height: 1.9; }
+/* Commands, flags and file names are always written from left to right. */
+[dir='rtl'] :is(pre, code, kbd, samp, .expressive-code) { direction: ltr; unicode-bidi: isolate; text-align: left; }
+/* A page without a translation is English text on a Persian page. */
+[dir='rtl'] [lang='en'] { direction: ltr; text-align: left; }
+/* The notice above it is Persian, though. */
+[dir='rtl'] main[lang='en'] h1 + p { direction: rtl; }

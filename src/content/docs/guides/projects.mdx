@@ -1,0 +1,31 @@
+---
+title: All projects
+description: The tools of Net2Share, what each of them is for, and how they work together.
+editUrl: false
+---
+
+import ProjectsDrawing from '../../../components/ProjectsDrawing.astro';
+
+<ProjectsDrawing you="on your computer" server="on the server" links="dnst:// link" client="client" title="DNSTM on the server installs and runs sshtun-user, VayDNS, DNSTT and Slipstream. It creates dnst:// links, which hold everything that a client needs." />
+
+## Tools
+
+| Project | What it is for | Releases |
+| --- | --- | --- |
+| [DNSTM](../../dnstm/) | Sets up and manages tunnel servers on Linux, with a menu, commands or a config file | [Releases](https://github.com/net2share/dnstm/releases) |
+| [sshtun-user](../../sshtun-user/) | Creates and manages SSH users on a Linux server that can only open tunnels | [Releases](https://github.com/net2share/sshtun-user/releases) |
+
+## Tunnels
+
+| Project | What it is | Releases |
+| --- | --- | --- |
+| [VayDNS](../../vaydns/) | Our own DNS tunnel, a fork of DNSTT, and the one that we develop actively | [Releases](https://github.com/net2share/vaydns/releases) |
+| [dnstt](https://github.com/net2share/dnstt) | A mirror of the original [DNSTT](https://www.bamsoftware.com/software/dnstt/) by David Fifield, with programs for Linux, macOS and Windows | [Releases](https://github.com/net2share/dnstt/releases) |
+| [slipstream-rust-build](https://github.com/net2share/slipstream-rust-build) | A copy of the final version of [slipstream-rust](https://github.com/Mygod/slipstream-rust), with programs for Linux | [Releases](https://github.com/net2share/slipstream-rust-build/releases) |
+
+## For developers
+
+| Project | What it is |
+| --- | --- |
+| [dnst:// links](../../dnst-url-spec/) | The specification of the links that hold the full configuration of a tunnel. It is stable and open to other projects. |
+| [go-corelib](https://github.com/net2share/go-corelib) | The Go library that our tools share: menus, detection of the operating system, download and update of programs |

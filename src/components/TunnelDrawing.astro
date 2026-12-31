@@ -1,0 +1,66 @@
+---
+interface Props {
+	app: string; client: string; computer: string; network: string; resolver: string;
+	server: string; internet: string; yours: string; tunnel: string; title: string;
+}
+const t = Astro.props;
+// Lines of the hatched strip: x + y is the same along each line, cut at the edges.
+const [x1, x2, y1, y2] = [323, 349, 44, 134];
+let hatch = '';
+for (let s = y1 + 6; s < y2 + x2 - x1; s += 9) {
+	const [a, b] = [Math.min(s, y2), Math.max(s - (x2 - x1), y1)];
+	hatch += `M${x1 + s - a} ${a}L${x1 + s - b} ${b}`;
+}
+// The same for the narrow drawing, where the strip lies flat.
+let flat = '';
+for (let s = 6; s < 150 + 26; s += 9) {
+	const [a, b] = [Math.min(s, 26), Math.max(s - 150, 0)];
+	flat += `M${150 + s - a} ${150 + a}L${150 + s - b} ${150 + b}`;
+}
+---
+
+<figure class="tunnel not-content">
+	<svg class="wide" viewBox="0 0 880 198" role="img" aria-label={t.title}>
+		<path class="thin" d="M1 44v-8H270v8M610 44v-8H879v8"></path>
+		<path class="hatch" d={hatch}></path>
+		<path d="M97 91H128M752 91H783"></path>
+		<rect x="1" y="62" width="96" height="58"></rect><text x="49" y="96">{t.app}</text>
+		<rect x="128" y="62" width="142" height="58"></rect><text x="199" y="96">{t.client}</text>
+		<rect x="402" y="62" width="126" height="58"></rect><text x="465" y="88">{t.resolver}</text>
+		<rect x="610" y="62" width="142" height="58"></rect><text x="681" y="96">{t.server}</text>
+		<rect x="783" y="62" width="96" height="58"></rect><text x="831" y="96">{t.internet}</text>
+		<path class="way" d="M270.7 103H402M528 103H609.3"></path><path class="way" d="M402 103H528" stroke-dasharray="3 5"></path>
+		<text class="note" x="135.5" y="25">{t.computer}</text><text class="note" x="336" y="25">{t.network}</text><text class="note" x="744.5" y="25">{t.yours}</text>
+		<text class="note" x="336" y="156">DoH, DoT, UDP, TCP</text><text class="note" x="569" y="156">DNS</text>
+		<path class="way" d="M352 183H378"></path><text class="note legend" x="392" y="188.5">{t.tunnel}</text>
+	</svg>
+	<svg class="narrow" viewBox="-16 0 416 420" role="img" aria-label={t.title}>
+		<path class="thin" d="M142 9h-8V121h8M142 299h-8V411h8"></path>
+		<path class="hatch" d={flat}></path>
+		<path d="M225 53V77M225 343V367"></path>
+		<rect x="150" y="9" width="150" height="44"></rect><text x="225" y="37">{t.app}</text>
+		<rect x="150" y="77" width="150" height="44"></rect><text x="225" y="105">{t.client}</text>
+		<rect x="150" y="205" width="150" height="44"></rect><text x="213" y="233">{t.resolver}</text>
+		<rect x="150" y="299" width="150" height="44"></rect><text x="225" y="327">{t.server}</text>
+		<rect x="150" y="367" width="150" height="44"></rect><text x="225" y="395">{t.internet}</text>
+		<path class="way" d="M282 121.7V205M282 249V298.3"></path><path class="way" d="M282 205V249" stroke-dasharray="3 5"></path>
+		<text class="note end" x="124" y="70">{t.computer}</text><text class="note end" x="124" y="168">{t.network}</text><text class="note end" x="124" y="360">{t.yours}</text>
+		<text class="note legend" x="312" y="159">DoH, DoT,</text><text class="note legend" x="312" y="179">UDP, TCP</text><text class="note legend" x="312" y="280">DNS</text>
+	</svg>
+</figure>
+
+<style>
+	.tunnel { margin: 2rem 0; }
+	svg { display: block; width: 100%; height: auto; direction: ltr; }
+	.narrow { display: none; max-width: 25rem; margin-inline: auto; }
+	@media (max-width: 40rem) { .wide { display: none; } .narrow { display: block; } }
+	text { font: 18px var(--__sl-font, system-ui); text-anchor: middle; fill: var(--sl-color-white); }
+	.note { font-size: 16.5px; fill: var(--sl-color-gray-3); }
+	.legend { text-anchor: start; }
+	.end { text-anchor: end; }
+	.narrow .note { font-size: 15px; }
+	rect, path { fill: none; stroke: var(--sl-color-text); stroke-width: 1.3; }
+	.thin { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.hatch { stroke: var(--sl-color-gray-4); stroke-width: 1.2; }
+	.way { stroke: #ff4a1c; stroke-width: 3; }
+</style>

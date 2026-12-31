@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.sources/
+
+# Written by scripts/sync.mjs from the docs of the projects
+src/generated/
+src/content/docs/vaydns/
+src/content/docs/dnstm/
+src/content/docs/sshtun-user/
+src/content/docs/dnst-url-spec/
+src/content/docs/contributing/staying-anonymous.md
+src/content/docs/*/vaydns/
+src/content/docs/*/dnstm/
+src/content/docs/*/sshtun-user/
+src/content/docs/*/dnst-url-spec/
+public/_images/

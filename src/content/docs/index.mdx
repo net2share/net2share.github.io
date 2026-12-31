@@ -1,0 +1,32 @@
+---
+title: Tools for restricted networks
+description: Net2Share builds tools that help people stay connected when their internet is restricted or censored. Find the tool that you need, and its documentation.
+editUrl: false
+tableOfContents: false
+---
+
+import TunnelDrawing from '../../components/TunnelDrawing.astro';
+
+We are a group of independent developers. We build tools that help people stay connected when their internet is restricted or censored.
+
+Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so they often still work in networks where little else gets through. They are slower than a VPN or a normal proxy, so they are best for the times when those are blocked.
+
+<TunnelDrawing app="app" client="tunnel client" computer="your computer" network="restricted network" resolver="DNS resolver" server="tunnel server" internet="internet" yours="your server" tunnel="the tunnel" title="An app on your computer uses the tunnel client. Its traffic goes through the restricted network to a DNS resolver, from there to the tunnel server, and then to the internet." />
+
+## Which tool do I need?
+
+| You want to | Use |
+| --- | --- |
+| Use a tunnel that somebody gave you | [Connect to a tunnel](guides/connect/), with a link or a public key |
+| Run a tunnel server | [DNSTM](dnstm/). It sets up VayDNS, DNSTT and Slipstream on a Linux server. |
+| Connect to a DNSTT or Slipstream tunnel from your computer | their own clients, see [Client setup](dnstm/client/#manual-setup) |
+| Give a server without free internet access a way out | [Reverse tunnels](dnstm/reverse/) of DNSTM |
+| Find out why a VayDNS tunnel does not work | [Troubleshooting](vaydns/troubleshooting/) |
+| Create SSH accounts that can only open tunnels | [sshtun-user](sshtun-user/) |
+| Use VayDNS in your own program, or read `dnst://` links | [Client library](vaydns/client-library/), [specification](dnst-url-spec/) |
+
+A DNS tunnel has two sides: a server with free internet access, which you or somebody you trust sets up, and a client on your computer. For a new tunnel, we suggest VayDNS. We have no app for phones.
+
+New to this? Read [how a DNS tunnel works](guides/how-it-works/) first. It also says what a tunnel does not hide.
+
+See also [all projects](guides/projects/) and how they work together.

@@ -1,0 +1,77 @@
+{
+  "languages": [
+    "fa"
+  ],
+  "projects": [
+    {
+      "name": "vaydns",
+      "title": "VayDNS",
+      "repo": "net2share/vaydns",
+      "order": [
+        "run-a-server",
+        "getting-started",
+        "dns-setup",
+        "proxies",
+        "docker",
+        "troubleshooting",
+        "resolvers",
+        "tuning",
+        "client-flags",
+        "server-flags",
+        "upgrading",
+        "security"
+      ],
+      "developers": [
+        "protocol",
+        "client-library"
+      ]
+    },
+    {
+      "name": "dnstm",
+      "title": "DNSTM",
+      "repo": "net2share/dnstm",
+      "rename": {
+        "CLI": "commands"
+      },
+      "order": [
+        "client",
+        "commands",
+        "configuration",
+        "reverse",
+        "upgrading"
+      ],
+      "developers": [
+        "architecture",
+        "development",
+        "testing"
+      ]
+    },
+    {
+      "name": "sshtun-user",
+      "title": "sshtun-user",
+      "repo": "net2share/sshtun-user"
+    },
+    {
+      "name": "dnst-url-spec",
+      "title": "Specification of dnst:// links",
+      "repo": "net2share/dnst-url-spec",
+      "files": {
+        "SPEC.md": "specification",
+        "EXAMPLES.md": "examples"
+      },
+      "order": [
+        "specification",
+        "examples"
+      ]
+    },
+    {
+      "name": "contributing",
+      "title": "Contributing",
+      "repo": "net2share/.github",
+      "readme": false,
+      "files": {
+        "STAYING-ANONYMOUS.md": "staying-anonymous"
+      }
+    }
+  ]
+}
