@@ -1,0 +1,33 @@
+---
+title: همهٔ پروژه‌ها
+description: ابزارهای Net2Share، اینکه هر کدام برای چه کاری است، و اینکه چطور با هم کار می‌کنند.
+editUrl: false
+---
+
+{/* translated from: 7ef717d38c3b */}
+
+import ProjectsDrawing from '../../../../components/ProjectsDrawing.astro';
+
+<ProjectsDrawing you="روی کامپیوتر شما" server="روی سرور" links="لینک dnst://‎" client="کلاینت" title="DNSTM روی سرور است و sshtun-user و VayDNS و DNSTT و Slipstream را نصب و اجرا می‌کند. لینک‌های dnst:// می‌سازد که همهٔ چیزهایی را که کلاینت لازم دارد در خود دارند." />
+
+## ابزارها
+
+| پروژه | برای چه کاری است | نسخه‌ها |
+| --- | --- | --- |
+| [DNSTM](../../dnstm/) | سرورهای تونل را روی لینوکس راه‌اندازی و مدیریت می‌کند، با منو، دستور یا فایل تنظیمات | [نسخه‌ها](https://github.com/net2share/dnstm/releases) |
+| [sshtun-user](../../sshtun-user/) | روی سرور لینوکس، یوزرهای SSH می‌سازد و مدیریت می‌کند. این یوزرها فقط می‌توانند تونل باز کنند | [نسخه‌ها](https://github.com/net2share/sshtun-user/releases) |
+
+## تونل‌ها
+
+| پروژه | چیست | نسخه‌ها |
+| --- | --- | --- |
+| [VayDNS](../../vaydns/) | تونل DNS خود ما، که یک فورک از DNSTT است. از بین این تونل‌ها، روی این یکی فعالانه کار می‌کنیم | [نسخه‌ها](https://github.com/net2share/vaydns/releases) |
+| [dnstt](https://github.com/net2share/dnstt) | یک میرور از [DNSTT](https://www.bamsoftware.com/software/dnstt/) اصلی، نوشتهٔ David Fifield، همراه با برنامه‌ها برای لینوکس، macOS و ویندوز | [نسخه‌ها](https://github.com/net2share/dnstt/releases) |
+| [slipstream-rust-build](https://github.com/net2share/slipstream-rust-build) | یک کپی از آخرین نسخهٔ [slipstream-rust](https://github.com/Mygod/slipstream-rust) که دیگر توسعه داده نمی‌شود، همراه با برنامه‌ها برای لینوکس | [نسخه‌ها](https://github.com/net2share/slipstream-rust-build/releases) |
+
+## برای برنامه‌نویس‌ها
+
+| پروژه | چیست |
+| --- | --- |
+| [لینک‌های dnst://‎](../../dnst-url-spec/) | مشخصات لینک‌هایی که همهٔ تنظیمات یک تونل را در خود دارند. این مشخصات پایدار است، و پروژه‌های دیگر هم می‌توانند از آن استفاده کنند. |
+| [go-corelib](https://github.com/net2share/go-corelib) | کتابخانهٔ Go که بین ابزارهای ما مشترک است: منوها، تشخیص سیستم‌عامل، دانلود و آپدیت برنامه‌ها |

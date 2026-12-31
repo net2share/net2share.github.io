@@ -22,6 +22,8 @@ const center = (i: number) => programs[i].y + 23;
 	.projects { margin: 2rem 0; }
 	svg { display: block; width: 100%; height: auto; direction: ltr; }
 	@media (max-width: 40rem) { svg { width: 44rem; } }
+	/* A label with both scripts, such as «ریزالور DNS», in the order of the page. */
+	:global([dir='rtl']) text:not(.legend, .end) { direction: rtl; unicode-bidi: embed; }
 	text { font: 18px var(--__sl-font, system-ui); text-anchor: middle; fill: var(--sl-color-white); }
 	.note { font-size: 16.5px; fill: var(--sl-color-gray-3); }
 	rect, path { fill: none; stroke: var(--sl-color-text); stroke-width: 1.3; }

@@ -10,20 +10,22 @@ const projects = JSON.parse(readFileSync(new URL('./src/generated/projects.json'
 function entry(project) {
 	const badge = project.version ? { text: project.version, variant: 'default' } : undefined;
 	const page = (slug) => `${project.name}/${slug}`;
-	if (!project.slugs.length) return { slug: project.name, label: project.title, badge };
+	const { title: label, translations } = project;
+	if (!project.slugs.length) return { slug: project.name, label, translations, badge };
 	return {
-		label: project.title,
+		label,
+		translations,
 		badge,
 		collapsed: true,
 		items: [
 			{ slug: project.name, label: 'Overview', translations: { fa: 'معرفی' } },
 			...project.slugs.map(page),
-			...(project.developers.length ? [{ label: 'For developers', translations: { fa: 'برای توسعه‌دهندگان' }, items: project.developers.map(page) }] : []),
+			...(project.developers.length ? [{ label: 'For developers', translations: { fa: 'برای برنامه‌نویس‌ها' }, items: project.developers.map(page) }] : []),
 		],
 	};
 }
 
-/** Marks code in a line of text for site.css: flags and short words stay in one line, long ones may break anywhere. */
+/** Marks code in a line of text for site.css: flags and short words stay in one line, long ones may break anywhere. Commands break between words, not at the hyphens in them. */
 const codeInText = {
 	name: 'code-in-text',
 	element: {
@@ -32,7 +34,11 @@ const codeInText = {
 			if (ctx.parent(node)?.tagName === 'pre') return;
 			const text = ctx.textContent(node);
 			if (text.startsWith('-') ? text.length <= 28 : text.length <= 20 && !text.includes(' ')) ctx.setProperty(node, 'className', ['short']);
-			else if (!text.includes(' ')) ctx.setProperty(node, 'className', ['long']);
+			else if (!text.includes(' ')) ctx.setProperty(node, 'className', text.length <= 34 ? ['long', 'word'] : ['long']);
+			else if (node.children.length === 1 && text.includes('-')) {
+				const word = (value) => (value.length > 1 && value.length <= 34 ? { type: 'element', tagName: 'span', properties: { className: ['word'] }, children: [{ type: 'text', value }] } : { type: 'text', value });
+				ctx.replaceNode(node, { type: 'element', tagName: 'code', properties: node.properties ?? {}, children: text.split(/( +)/).map(word) });
+			}
 		},
 	},
 };

@@ -16,7 +16,7 @@ const content = join(root, 'src/content/docs');
 const { languages, projects } = JSON.parse(readFileSync(join(root, 'projects.json'), 'utf8'));
 const outdated = {
 	en: 'This translation is older than the English page.',
-	fa: 'این ترجمه از صفحهٔ انگلیسی قدیمی‌تر است.',
+	fa: 'صفحهٔ انگلیسی از این ترجمه جدیدتر است.',
 };
 const written = new Set();
 const ownPages = new Set(['contributing/index.md']); // beside the pages of a project, but from this repository
@@ -188,7 +188,7 @@ function publish({ project, folder, version, ref, pages }, all) {
 	const known = [...(project.order ?? []), ...developers];
 	const order = [...(project.order ?? []).filter((s) => slugs.includes(s)), ...slugs.filter((s) => !known.includes(s))];
 	console.log(`sync: ${project.title} ${version}: ${pages.size} pages`);
-	return { name: project.name, title: project.title, repo: project.repo, version, slugs: order, developers };
+	return { name: project.name, title: project.title, translations: project.translations, repo: project.repo, version, slugs: order, developers };
 }
 
 const all = [];

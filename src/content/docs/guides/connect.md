@@ -23,7 +23,7 @@ dnst://t.example.com/vaydns/ssh?pubkey=ab3f…c8&record-type=txt&user=anna&passw
 - The rest are names and values. The password ends before the `#`; what follows is only a name for the tunnel. A `%` with two digits or letters stands for another character, such as `%2B` for `+`.
 - If there is `pk=` instead of a password, the login is an SSH key. Ask for the key file or for a password.
 
-If your link shows only letters and digits instead, ask for the readable one. The person who runs the server gets it with `sudo dnstm tunnel share -t TAG --readable`, and adds `--user USER --password-stdin` if the tunnel leads to SSH.
+If your link has none of these parts, and only letters and digits after `dnst://`, ask for the readable one. The person who runs the server gets it with `sudo dnstm tunnel share -t TAG --readable`, and adds `--user USER --password-stdin` if the tunnel leads to SSH.
 
 Keep the link private: whoever has it can use the tunnel.
 
@@ -45,9 +45,9 @@ On macOS and Linux, rename the file to `vaydns-client`, and make it executable w
 ./vaydns-client -udp 8.8.8.8:53 -pubkey PUBLIC_KEY -domain t.example.com -listen 127.0.0.1:7000
 ```
 
-When it is connected, it says `session … ready`. Leave the window open. If your link has a `record-type` other than `txt`, or other values, add them as flags with the same names, such as `-record-type cname`. `dnstt-compat=true` becomes `-dnstt-compat`, without a value.
+When it is connected, it says `session … ready`. Leave the window open. If your link has a `record-type` other than `txt`, add it as a flag, such as `-record-type cname`. Do the same with `idle-timeout`, `keepalive` and `clientid-size`, if they are in your link. `dnstt-compat=true` becomes `-dnstt-compat`, without a value.
 
-With `-udp`, your network can see the domain of the tunnel. [Other ways](../../vaydns/client-flags/#transport) hide it.
+With `-udp`, your network can see the domain of the tunnel. [`-doh` and `-dot`](../../vaydns/client-flags/#transport) hide it.
 
 ## 4. Get a proxy for the browser
 
@@ -69,7 +69,7 @@ We describe Firefox, because it has a proxy setting of its own.
 
 1. Open the settings, search for "proxy", and choose "Configure proxy".
 2. Choose "Manual proxy configuration".
-3. Set "SOCKS Host" to `127.0.0.1`, and "Port" to the one of step 4.
+3. Set "SOCKS Host" to `127.0.0.1`, and "Port" to the port from section 4, `1080` or `7000`.
 4. Choose "SOCKS v5", and tick "Proxy DNS when using SOCKS v5".
 
 Now open a website. The first one can take some seconds. To browse without the tunnel again, set the proxy back to "No proxy".

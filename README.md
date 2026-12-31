@@ -29,5 +29,7 @@ npm run preview
 ## Languages
 
 - Translations of a project are in its repository, in `docs/<language>/`, with the file names of the English pages. The first line names the English version: `<!-- translated from: HASH -->`, from `git hash-object docs/PAGE.md`. If the English page has changed since, the website says so on the page.
+- Translations of the pages in this repository are in `src/content/docs/<language>/`, with the same file names. They name the English version, too; in `.mdx` files as `{/* translated from: HASH */}`. Update them together with the English page, because the website gives no notice for these.
+- The menu: `translations` in `astro.config.mjs`, and in `projects.json` for the title of a project.
 - Pages that are not translated yet are shown in English.
 - For a new language, add it to `languages` in `projects.json` and to `locales` in `astro.config.mjs`.

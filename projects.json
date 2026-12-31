@@ -54,6 +54,9 @@
     {
       "name": "dnst-url-spec",
       "title": "Specification of dnst:// links",
+      "translations": {
+        "fa": "مشخصات لینک‌های dnst://‎"
+      },
       "repo": "net2share/dnst-url-spec",
       "files": {
         "SPEC.md": "specification",
