@@ -54,6 +54,8 @@ for (let s = 6; s < 150 + 26; s += 9) {
 	svg { display: block; width: 100%; height: auto; direction: ltr; }
 	.narrow { display: none; max-width: 25rem; margin-inline: auto; }
 	@media (max-width: 40rem) { .wide { display: none; } .narrow { display: block; } }
+	/* A label with both scripts, such as «ریزالور DNS», in the order of the page. */
+	:global([dir='rtl']) text:not(.legend, .end) { direction: rtl; unicode-bidi: embed; }
 	text { font: 18px var(--__sl-font, system-ui); text-anchor: middle; fill: var(--sl-color-white); }
 	.note { font-size: 16.5px; fill: var(--sl-color-gray-3); }
 	.legend { text-anchor: start; }

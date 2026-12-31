@@ -63,10 +63,14 @@
 .starlight-aside a { color: var(--sl-color-text-accent); }
 .starlight-aside code { background: var(--sl-color-bg-inline-code); }
 
+/* Persian digits in numbered lists, as in the text. */
+[lang='fa'] .sl-markdown-content ol { list-style-type: persian; }
+
 /* The name of a project stays in one line. */
 .sl-markdown-content td:first-child > a:only-child { white-space: nowrap; }
 /* A flag such as -dnstt-compat must not break at its hyphens. Messages and long code do break. */
 .sl-markdown-content code.short { white-space: nowrap; }
+.sl-markdown-content :is(p, li) .word { white-space: nowrap; }
 .sl-markdown-content td code.long { overflow-wrap: anywhere; }
 .sl-markdown-content .drawing { margin-block: 1.5rem; overflow-x: auto; }
 .sl-markdown-content .drawing img { width: 100%; }
