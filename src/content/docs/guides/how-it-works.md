@@ -11,10 +11,12 @@ editUrl: false
 
 ## What you need
 
-- A server with free internet access. If yours has none, another server can be its way out, see [Reverse tunnels](../../dnstm/reverse/).
+- A server with free internet access.
 - A domain with two DNS records: an A record with the address of the server, and an NS record that sends the queries for the tunnel's domain to this server. See [DNS zone](../../vaydns/dns-setup/#dns-zone).
 
 [DNSTM](../../dnstm/) does the rest on the server: keys, services, firewall rules and a proxy. [Run a server](../../vaydns/run-a-server/) shows the steps. If you want to set up each part by hand, begin with [VayDNS](../../vaydns/getting-started/).
+
+**A server on a restricted network** can use a tunnel too: run the client on it, as on any other computer. Its downloads are fast then, and its uploads slow. For fast uploads, add a [reverse tunnel](../../dnstm/reverse/). A reverse tunnel might also help when the restricted server cannot reach any DNS resolver itself, because it only has to answer the queries that arrive.
 
 ## What it does not hide
 

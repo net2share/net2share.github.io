@@ -20,7 +20,7 @@ Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so
 | Use a tunnel that somebody gave you | [Connect to a tunnel](guides/connect/), with a link, or a domain and a public key |
 | Run a tunnel server | [DNSTM](dnstm/). It sets up VayDNS, DNSTT and Slipstream on a Linux server. |
 | Connect to a DNSTT or Slipstream tunnel from your computer | their own clients, see [Client setup](dnstm/client/#manual-setup) |
-| Give a server without free internet access a way out | [Reverse tunnels](dnstm/reverse/) of DNSTM |
+| Give a server on a restricted network free internet access | [The client of VayDNS](vaydns/getting-started/#4-run-the-client) on that server. For fast uploads, or if the server cannot reach any DNS resolver, there are [reverse tunnels](dnstm/reverse/). |
 | Find out why a VayDNS tunnel does not work | [Troubleshooting](vaydns/troubleshooting/) |
 | Create SSH accounts that can only open tunnels | [sshtun-user](sshtun-user/) |
 | Use VayDNS in your own program, or read `dnst://` links | [Client library](vaydns/client-library/), [specification](dnst-url-spec/) |
