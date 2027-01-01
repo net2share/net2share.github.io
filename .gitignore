@@ -10,6 +10,7 @@ src/content/docs/dnstm/
 src/content/docs/sshtun-user/
 src/content/docs/dnst-url-spec/
 src/content/docs/contributing/staying-anonymous.md
+src/content/docs/*/contributing/staying-anonymous.md
 src/content/docs/*/vaydns/
 src/content/docs/*/dnstm/
 src/content/docs/*/sshtun-user/

@@ -158,6 +158,13 @@ function publish({ project, folder, version, ref, pages }, all) {
 				const { slug } = other.pages.get(elsewhere);
 				return `${here}/../${other.project.name}/${slug ? `${slug}/` : ''}${place === '#readme' ? '' : place}`; // GitHub's name for the README
 			}
+			// The READMEs link to the website itself, because their own docs/ can be ahead of the release.
+			const [, language = '', name, slug = '', spot = ''] = target.match(/^https:\/\/net2share\.com\/(?:([a-z]{2})\/)?([\w.-]+)\/(?:([\w-]+)\/)?(#.+)?$/) ?? [];
+			const own = all.find((o) => o.project.name === name);
+			if (own && language === page.language) {
+				if ([...own.pages.values()].some((p) => p.slug === slug)) return `${here}/../${name}/${slug ? `${slug}/` : ''}${spot}`;
+				console.warn(`sync: ${project.name}/${path}: ${target} is not on the website yet`);
+			}
 			if (/^([a-z]+:|\/\/|#)/i.test(target)) return target;
 			const [file, anchor] = target.split('#');
 			const full = posix.normalize(posix.join(posix.dirname(path), file));
