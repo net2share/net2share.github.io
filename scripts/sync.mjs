@@ -116,11 +116,11 @@ function publish({ project, folder, version, ref, pages }, all) {
 				console.warn(`sync: ${project.name}/${path} is older than ${page.english}`);
 				notice = `:::caution\n${outdated[page.language] ?? outdated.en}\n:::\n\n`;
 			}
-			// The translations have these names in the text for GitHub. They come again below, with a check.
-			text = outsideCode(text, (part) => part.replace(/^<a id="[^"]*"><\/a>\n+(?=#{2,6} )/gm, ''));
 			// Pages that are not translated yet link to the English names of the headings, so these work as well.
 			const names = existsSync(join(folder, page.english)) ? anchors(readFileSync(join(folder, page.english), 'utf8')) : [];
 			if (names.length === anchors(text).length) {
+				// The translations have them in the text for GitHub already.
+				text = outsideCode(text, (part) => part.replace(/^<a id="[^"]*"><\/a>\n+(?=#{2,6} )/gm, ''));
 				let i = 0;
 				text = outsideCode(text, (part) => part.replace(/^#{2,6} .+$/gm, (heading) => `<a id="${names[i++]}"></a>\n\n${heading}`));
 			} else console.warn(`sync: ${project.name}/${path} does not have the same headings as ${page.english}`);
