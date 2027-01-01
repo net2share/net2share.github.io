@@ -1,7 +1,6 @@
 ---
 title: Connect to a tunnel
 description: For people who got a link, or a domain and a public key, from somebody who runs a tunnel. Which program to download, the command to start it, and the settings of the browser.
-editUrl: false
 ---
 
 Somebody runs a tunnel for you and sent you a link, or a domain and a public key. This page shows how to use it on Windows, macOS or Linux. It is for VayDNS tunnels. For DNSTT and Slipstream, see [Client setup](../../dnstm/client/). We have no app for phones.

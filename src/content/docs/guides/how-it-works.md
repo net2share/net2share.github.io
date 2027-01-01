@@ -1,7 +1,6 @@
 ---
 title: How a DNS tunnel works
 description: What a DNS tunnel does step by step, what you need to run one, and what it does not hide.
-editUrl: false
 ---
 
 1. An app sends its traffic to the tunnel client, through a port on the same computer.
