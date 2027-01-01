@@ -11,9 +11,9 @@ The documentation is not here. Each project keeps its own in its repository, in 
 | `scripts/sync.mjs` | collects the docs of the projects |
 | `scripts/check.mjs` | checks the finished website: links, anchors, and that nothing is loaded from other hosts |
 
-## Not online yet
+## When it is published
 
-The guides link to pages of VayDNS that come with its next release. After that, set the variable `WEBSITE_ONLINE` of this repository to `true`, and choose "GitHub Actions" as the source in the settings of GitHub Pages.
+Each push to `main` publishes the website. It is also built every six hours, because a new release of a project changes nothing here. To publish one sooner, start the workflow "Website" by hand. If the variable `WEBSITE_ONLINE` of this repository is not `true`, nothing is published.
 
 ## Build it
 
@@ -29,6 +29,7 @@ npm run preview
 ## Languages
 
 - Translations of a project are in its repository, in `docs/<language>/`, with the file names of the English pages. The first line names the English version: `<!-- translated from: HASH -->`, from `git hash-object docs/PAGE.md`. If the English page has changed since, the website says so on the page.
+- On GitHub, these files have `<a id="ENGLISH-NAME"></a>` before each heading, and the READMEs link to each other below the title. The website leaves both out, and sets its own.
 - Translations of the pages in this repository are in `src/content/docs/<language>/`, with the same file names. They name the English version, too; in `.mdx` files as `{/* translated from: HASH */}`. Update them together with the English page, because the website gives no notice for these.
 - The menu: `translations` in `astro.config.mjs`, and in `projects.json` for the title of a project.
 - Pages that are not translated yet are shown in English.
