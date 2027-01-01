@@ -95,7 +95,7 @@ async function collect(project) {
 			const name = file.slice(0, -3);
 			// The translated README is docs/<language>/README.md.
 			const slug = name === 'README' ? '' : (rename[name] ?? name).toLowerCase().replaceAll('.', '-'); // Astro drops dots from addresses
-			pages.set(posix.join(dir, file), { slug, language, english: name === 'README' ? 'README.md' : `docs/${file}` });
+			pages.set(posix.join(dir, file), { slug, language, english: name === 'README' ? 'README.md' : project.files?.[file] ? file : `docs/${file}` });
 		}
 	};
 	list('docs', '');
