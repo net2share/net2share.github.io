@@ -15,7 +15,7 @@ Somebody runs a tunnel for you and sent you a link, or a domain and a public key
 **If you got a link** that begins with `dnst://`, it holds all of this, but `vaydns-client` does not read it. A link with readable parts looks like this:
 
 ```txt wrap
-dnst://t.example.com/vaydns/ssh?pubkey=ab3f…c8&record-type=txt&user=anna&password=secret#my-tunnel
+dnst://t.example.com/vaydns/ssh?pubkey=ab3f…c8&user=anna&password=secret#my-tunnel
 ```
 
 - `t.example.com` is the domain.

@@ -119,12 +119,16 @@ function publish({ project, folder, version, ref, pages }, all) {
 			// Pages that are not translated yet link to the English names of the headings, so these work as well.
 			const names = existsSync(join(folder, page.english)) ? anchors(readFileSync(join(folder, page.english), 'utf8')) : [];
 			if (names.length === anchors(text).length) {
+				// The translations have them in the text for GitHub already.
+				text = outsideCode(text, (part) => part.replace(/^<a id="[^"]*"><\/a>\n+(?=#{2,6} )/gm, ''));
 				let i = 0;
 				text = outsideCode(text, (part) => part.replace(/^#{2,6} .+$/gm, (heading) => `<a id="${names[i++]}"></a>\n\n${heading}`));
 			} else console.warn(`sync: ${project.name}/${path} does not have the same headings as ${page.english}`);
 		}
 		const heading = text.match(/^\s*# (.+)\n/) ?? stop(`${project.name}/${path} does not begin with a title`);
 		text = text.slice(heading[0].length);
+		// The links to the other languages are for GitHub: the website has a menu for that.
+		text = text.replace(/^\s*(?:\[[^\]]+\]\((?:docs\/[\w-]+|\.\.\/\.\.|\.\.\/[\w-]+)\/README\.md\)[ ·|]*)+\n/, '');
 		const title = page.slug === '' ? project.title : heading[1].replace(/`/g, '');
 
 		// Mermaid needs a large script in the browser, or a browser during the build. A project that wants its
