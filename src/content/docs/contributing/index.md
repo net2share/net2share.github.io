@@ -1,7 +1,6 @@
 ---
 title: Contributing
 description: How you can help Net2Share, how we work with issues, and how to stay anonymous.
-editUrl: false
 ---
 
 Contributions are very welcome. People in restricted networks depend on these tools, and we are a small team.
@@ -11,7 +10,7 @@ Contributions are very welcome. People in restricted networks depend on these to
 - **Test the tools,** above all in restricted networks, and tell us what works and what does not.
 - **Report bugs and suggest features** in the issues of the project.
 - **Write code:** pick up an open issue, or review an open pull request.
-- **Improve the documentation,** write guides, or translate them. The link "Edit page" below each page leads to its text.
+- **Improve the documentation,** write guides, or translate them. The link "Edit page" at the bottom of each page opens its text on GitHub.
 
 If you need to protect your identity, read [Staying Anonymous While Contributing](./staying-anonymous/) first.
 

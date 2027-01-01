@@ -63,6 +63,7 @@ export default defineConfig({
 				root: { label: 'English', lang: 'en' },
 				fa: { label: 'فارسی', lang: 'fa', dir: 'rtl' },
 			},
+			editLink: { baseUrl: 'https://github.com/net2share/net2share.github.io/edit/main/' },
 			customCss: ['./src/styles/site.css'],
 			expressiveCode: { defaultProps: { frame: 'none' }, styleOverrides: { borderRadius: '4px' } },
 			sidebar: [
