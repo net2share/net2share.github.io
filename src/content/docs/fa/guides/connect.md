@@ -4,7 +4,7 @@ description: برای کسانی که از صاحب یک تونل، لینک ی�
 editUrl: false
 ---
 
-<!-- translated from: c55e78f7167b -->
+<!-- translated from: 3c8163c4e1c9 -->
 
 کسی برای شما یک تونل راه‌اندازی کرده و لینک آن، یا دامنه و کلید عمومی آن را برایتان فرستاده است. این صفحه نشان می‌دهد که چطور در ویندوز، macOS یا لینوکس از آن استفاده کنید. این راهنما برای تونل‌های VayDNS است. برای DNSTT و Slipstream، [راه‌اندازی کلاینت](../../dnstm/client/) را ببینید. برای گوشی اپلیکیشن نداریم.
 
@@ -17,7 +17,7 @@ editUrl: false
 **اگر لینکی گرفته‌اید** که با `dnst://` شروع می‌شود، همهٔ این‌ها در آن هست، ولی نمی‌توانید خود لینک را به `vaydns-client` بدهید. لینکی که بخش‌های آن خوانا است، این شکلی است:
 
 ```txt wrap
-dnst://t.example.com/vaydns/ssh?pubkey=ab3f…c8&record-type=txt&user=anna&password=secret#my-tunnel
+dnst://t.example.com/vaydns/ssh?pubkey=ab3f…c8&user=anna&password=secret#my-tunnel
 ```
 
 - `t.example.com` دامنه است.
