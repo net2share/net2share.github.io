@@ -48,7 +48,10 @@
     },
     {
       "name": "sshtun-user",
-      "title": "sshtun-user",
+      "title": "SSH Tunnel Users",
+      "translations": {
+        "fa": "یوزرهای تونل SSH"
+      },
       "repo": "net2share/sshtun-user"
     },
     {

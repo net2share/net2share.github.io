@@ -1,7 +1,7 @@
 ---
 interface Props { you: string; server: string; links: string; client: string; title: string }
 const t = Astro.props;
-const programs = ['sshtun-user', 'VayDNS', 'DNSTT', 'Slipstream'].map((name, i) => ({ name, y: 52 + i * 60 }));
+const programs = ['SSH Tunnel Users', 'VayDNS', 'DNSTT', 'Slipstream'].map((name, i) => ({ name, y: 52 + i * 60 }));
 const center = (i: number) => programs[i].y + 23;
 ---
 
